@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - MediCare AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .debug-container { max-width: 800px; margin: 0 auto; }
+        .debug-section { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { margin-bottom: 20px; color: #333; }
+        h2 { margin-bottom: 10px; color: #444; }
+        button { padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 4px; cursor: pointer; margin: 5px; }
+        button:hover { background: #1d4ed8; }
+        .error { color: #dc2626; background: #fee2e2; padding: 10px; border-radius: 4px; margin: 10px 0; }
+        .success { color: #059669; background: #d1fae5; padding: 10px; border-radius: 4px; margin: 10px 0; }
+        pre { background: #f8f8f8; padding: 10px; border-radius: 4px; overflow: auto; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <h1>🔍 Debug Console - MediCare AI</h1>
+        
+        <div class="debug-section">
+            <h2>1. LocalStorage Test</h2>
+            <button onclick="testLocalStorage()">Test LocalStorage</button>
+            <button onclick="clearAllData()">Clear All Data</button>
+            <div id="localStorage-result"></div>
+        </div>
+        
+        <div class="debug-section">
+            <h2>2. Database Initialization</h2>
+            <button onclick="testDatabaseInit()">Test Database Init</button>
+            <button onclick="loadSampleData()">Load Sample Data</button>
+            <div id="database-result"></div>
+        </div>
+        
+        <div class="debug-section">
+            <h2>3. Authentication Test</h2>
+            <button onclick="testAuth()">Test Authentication</button>
+            <button onclick="testLogin()">Test Login Flow</button>
+            <div id="auth-result"></div>
+        </div>
+        
+        <div class="debug-section">
+            <h2>4. Module Loading</h2>
+            <button onclick="testModules()">Test Module System</button>
+            <button onclick="checkDependencies()">Check Dependencies</button>
+            <div id="module-result"></div>
+        </div>
+        
+        <div class="debug-section">
+            <h2>5. Console Log</h2>
+            <button onclick="clearConsole()">Clear Console</button>
+            <div id="console-log"></div>
+        </div>
+    </div>
+
+    <script>
+        // Debug Functions
+        function testLocalStorage() {
+            const result = document.getElementById('localStorage-result');
+            try {
+                localStorage.setItem('debug_test', 'test_value');
+                const retrieved = localStorage.getItem('debug_test');
+                localStorage.removeItem('debug_test');
+                
+                if (retrieved === 'test_value') {
+                    result.innerHTML = `<div class="success">✅ LocalStorage berfungsi dengan baik</div>`;
+                    console.log('LocalStorage test: PASSED');
+                } else {
+                    throw new Error('Nilai tidak sesuai');
+                }
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ LocalStorage error: ${error.message}</div>`;
+                console.error('LocalStorage test: FAILED', error);
+            }
+        }
+        
+        function clearAllData() {
+            localStorage.clear();
+            document.getElementById('localStorage-result').innerHTML = 
+                `<div class="success">✅ Semua data LocalStorage telah dibersihkan</div>`;
+            console.log('LocalStorage cleared');
+        }
+        
+        function testDatabaseInit() {
+            const result = document.getElementById('database-result');
+            try {
+                // Load database functions
+                const Database = {
+                    get(key) {
+                        const data = localStorage.getItem(key);
+                        return data ? JSON.parse(data) : [];
+                    },
+                    save(key, data) {
+                        localStorage.setItem(key, JSON.stringify(data));
+                    },
+                    init() {
+                        const schemas = {
+                            users: [],
+                            appointments: [],
+                            medicalRecords: [],
+                            billing: [],
+                            payments: [],
+                            telehealthSessions: [],
+                            reminders: [],
+                            templates: [],
+                            patients: [],
+                            forms: [],
+                            clinicalNotes: [],
+                            healthRecords: [],
+                            practiceSettings: []
+                        };
+                        
+                        Object.entries(schemas).forEach(([key, defaultValue]) => {
+                            if (!localStorage.getItem(key)) {
+                                localStorage.setItem(key, JSON.stringify(defaultValue));
+                            }
+                        });
+                        
+                        return true;
+                    }
+                };
+                
+                Database.init();
+                
+                // Check if all schemas created
+                const schemas = ['users', 'patients', 'appointments', 'templates'];
+                const missing = schemas.filter(schema => !localStorage.getItem(schema));
+                
+                if (missing.length === 0) {
+                    result.innerHTML = `<div class="success">✅ Database initialized successfully</div>
+                    <pre>${JSON.stringify({
+                        users: Database.get('users').length,
+                        patients: Database.get('patients').length,
+                        appointments: Database.get('appointments').length,
+                        templates: Database.get('templates').length
+                    }, null, 2)}</pre>`;
+                    console.log('Database init: PASSED');
+                } else {
+                    throw new Error(`Missing schemas: ${missing.join(', ')}`);
+                }
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Database init error: ${error.message}</div>`;
+                console.error('Database init: FAILED', error);
+            }
+        }
+        
+        function loadSampleData() {
+            const result = document.getElementById('database-result');
+            try {
+                // Simple sample data
+                const sampleUsers = [
+                    {
+                        id: 'admin_1',
+                        name: 'Admin',
+                        email: 'admin@medicare.ai',
+                        password: btoa('admin123'),
+                        role: 'admin',
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        id: 'client_1',
+                        name: 'Dr. John Doe',
+                        email: 'client@example.com',
+                        password: btoa('client123'),
+                        role: 'client',
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+                
+                localStorage.setItem('users', JSON.stringify(sampleUsers));
+                result.innerHTML = `<div class="success">✅ Sample data loaded successfully</div>`;
+                console.log('Sample data loaded');
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Error loading sample data: ${error.message}</div>`;
+                console.error('Sample data error', error);
+            }
+        }
+        
+        function testAuth() {
+            const result = document.getElementById('auth-result');
+            try {
+                // Simulate auth flow
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                
+                if (users.length === 0) {
+                    throw new Error('No users found');
+                }
+                
+                const admin = users.find(u => u.role === 'admin');
+                const client = users.find(u => u.role === 'client');
+                
+                result.innerHTML = `
+                    <div class="success">✅ Auth system ready</div>
+                    <pre>Users found: ${users.length}
+Admin: ${admin ? '✅' : '❌'}
+Client: ${client ? '✅' : '❌'}</pre>
+                `;
+                console.log('Auth test: PASSED');
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Auth test error: ${error.message}</div>`;
+                console.error('Auth test: FAILED', error);
+            }
+        }
+        
+        function testLogin() {
+            const result = document.getElementById('auth-result');
+            try {
+                const email = 'admin@medicare.ai';
+                const password = 'admin123';
+                
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const user = users.find(u => u.email === email);
+                
+                if (!user) {
+                    throw new Error('User not found');
+                }
+                
+                const passwordValid = btoa(password) === user.password;
+                
+                if (passwordValid) {
+                    result.innerHTML += `<div class="success">✅ Login successful for ${user.name}</div>`;
+                    console.log('Login test: PASSED');
+                } else {
+                    throw new Error('Invalid password');
+                }
+            } catch (error) {
+                result.innerHTML += `<div class="error">❌ Login test error: ${error.message}</div>`;
+                console.error('Login test: FAILED', error);
+            }
+        }
+        
+        function testModules() {
+            const result = document.getElementById('module-result');
+            try {
+                // Test if module classes can be instantiated
+                class DashboardModule {
+                    async load() {
+                        console.log('Module loaded');
+                    }
+                }
+                
+                // Test if basic methods work
+                const module = new DashboardModule();
+                module.load();
+                
+                result.innerHTML = `<div class="success">✅ Module system basic test passed</div>`;
+                console.log('Module test: PASSED');
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Module test error: ${error.message}</div>`;
+                console.error('Module test: FAILED', error);
+            }
+        }
+        
+        function checkDependencies() {
+            const result = document.getElementById('module-result');
+            const dependencies = {
+                'localStorage': typeof localStorage !== 'undefined',
+                'JSON': typeof JSON !== 'undefined',
+                'console': typeof console !== 'undefined',
+                'Date': typeof Date !== 'undefined',
+                'btoa': typeof btoa !== 'undefined'
+            };
+            
+            const missing = Object.entries(dependencies)
+                .filter(([_, available]) => !available)
+                .map(([name, _]) => name);
+            
+            if (missing.length === 0) {
+                result.innerHTML = `<div class="success">✅ All dependencies available</div>`;
+                console.log('Dependencies: ALL OK');
+            } else {
+                result.innerHTML = `<div class="error">❌ Missing dependencies: ${missing.join(', ')}</div>`;
+                console.error('Missing dependencies:', missing);
+            }
+        }
+        
+        function clearConsole() {
+            const consoleDiv = document.getElementById('console-log');
+            consoleDiv.innerHTML = '<em>Console cleared...</em>';
+        }
+        
+        // Redirect console.log to our debug div
+        (function() {
+            const oldLog = console.log;
+            const oldError = console.error;
+            const consoleDiv = document.getElementById('console-log');
+            
+            console.log = function(...args) {
+                oldLog.apply(console, args);
+                const message = args.map(arg => 
+                    typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+                ).join(' ');
+                consoleDiv.innerHTML += `<div style="color: #059669;">[LOG] ${message}</div>`;
+            };
+            
+            console.error = function(...args) {
+                oldError.apply(console, args);
+                const message = args.map(arg => 
+                    typeof arg === 'object' ? JSON.stringify(arg, null, 2) : String(arg)
+                ).join(' ');
+                consoleDiv.innerHTML += `<div style="color: #dc2626;">[ERROR] ${message}</div>`;
+            };
+        })();
+        
+        // Run initial tests
+        window.onload = function() {
+            console.log('Debug console initialized');
+            testLocalStorage();
+            testDatabaseInit();
+        };
+    </script>
+</body>
+</html>

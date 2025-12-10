@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeleCare - Platform Telehealth Terintegrasi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // Check for localStorage support
+        (function() {
+            try {
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+            } catch (e) {
+                alert('Browser Anda tidak mendukung LocalStorage. Aplikasi tidak dapat berjalan. Silakan gunakan browser modern seperti Chrome, Firefox, atau Edge.');
+                throw new Error('LocalStorage not supported');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-stethoscope"></i>
+                <span>Tele<span class="logo-ai">Care</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#about">Tentang</a>
+                <a href="#features">Fitur</a>
+                <a href="#professions">Profesi</a>
+                <a href="#resources">Resources</a>
+                <a href="#about">Kontak</a>
+            </div>
+            <div class="nav-auth">
+                <a href="auth/login.html" class="btn-login">Masuk</a>
+                <a href="auth/register.html" class="btn-primary">Daftar Gratis</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>All-in-One Practice Management untuk Tenaga Medis</h1>
+                <p>Kelola praktik kesehatan Anda dengan sistem terintegrasi: Penjadwalan, Catatan Pasien, Telehealth, Penagihan, dan Kepatuhan - dalam satu platform.</p>
+                <div class="hero-cta">
+                    <a href="auth/register.html" class="btn-primary btn-large">
+                        <i class="fas fa-rocket"></i> Mulai Sekarang
+                    </a>
+                    <a href="#features" class="btn-secondary btn-large">
+                        <i class="fas fa-play-circle"></i> Lihat Demo
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">5000+</span>
+                        <span class="stat-label">Tenaga Medis</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Kepuasan Pengguna</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Dukungan</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="dashboard-preview">
+                    <div class="preview-header">
+                        <div class="preview-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                    </div>
+                    <div class="preview-content">
+                        <div class="preview-sidebar">
+                            <div class="preview-menu active">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Penjadwalan</span>
+                            </div>
+                            <div class="preview-menu">
+                                <i class="fas fa-user-injured"></i>
+                                <span>Pasien</span>
+                            </div>
+                            <div class="preview-menu">
+                                <i class="fas fa-video"></i>
+                                <span>Telehealth</span>
+                            </div>
+                            <div class="preview-menu">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <span>Penagihan</span>
+                            </div>
+                        </div>
+                        <div class="preview-main">
+                            <div class="preview-appointment">
+                                <div class="preview-time">09:00 AM</div>
+                                <div class="preview-patient">Budi Santoso</div>
+                                <div class="preview-status confirmed">Dikonfirmasi</div>
+                            </div>
+                            <div class="preview-appointment">
+                                <div class="preview-time">10:30 AM</div>
+                                <div class="preview-patient">Sari Dewi</div>
+                                <div class="preview-status waiting">Menunggu</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Semua yang Anda Butuhkan dalam Satu Platform</h2>
+            <p class="section-subtitle">Mengadaptasi konsep terbaik dari Carepatron untuk workflow medis yang efisien</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Smart Scheduling</h3>
+                    <p>Penjadwalan otomatis dengan reminder, konfirmasi, dan integrasi kalender.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-medical-alt"></i>
+                    </div>
+                    <h3>Patient Records</h3>
+                    <p>Catatan medis elektronik yang aman dan terorganisir dengan pencarian cepat.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Telehealth</h3>
+                    <p>Konsultasi virtual dengan video, chat, dan berbagi dokumen terintegrasi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Siap Mengoptimalkan Praktik Kesehatan Anda?</h2>
+                <p>Bergabung dengan ribuan tenaga medis yang telah mempercayai MediCare AI.</p>
+                <div class="cta-buttons">
+                    <a href="auth/register.html" class="btn-primary btn-large">
+                        <i class="fas fa-user-plus"></i> Daftar Sekarang
+                    </a>
+                    <a href="auth/login.html" class="btn-secondary btn-large">
+                        <i class="fas fa-sign-in-alt"></i> Masuk ke Akun
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>Tele<span class="logo-ai">Care</span></span>
+                    </div>
+                    <p>Platform telehealth terintegrasi untuk manajemen praktik kesehatan modern.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Produk</h4>
+                    <a href="#features">Fitur</a>
+                    <a href="#professions">Profesi</a>
+                    <a href="#resources">Template</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Perusahaan</h4>
+                    <a href="#about">Tentang</a>
+                    <a href="#contact">Kontak</a>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 MediCare AI. All rights reserved. Platform telehealth terintegrasi.</p>
+                <p class="debug-info" style="font-size: 0.75rem; color: #666; margin-top: 10px;">
+                    Versi: 1.0.0 | LocalStorage: <span id="storage-status">Checking...</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check localStorage status
+            try {
+                localStorage.setItem('health_check', 'ok');
+                localStorage.removeItem('health_check');
+                document.getElementById('storage-status').textContent = '✓ Berfungsi';
+                document.getElementById('storage-status').style.color = 'green';
+            } catch (e) {
+                document.getElementById('storage-status').textContent = '✗ Error';
+                document.getElementById('storage-status').style.color = 'red';
+            }
+            
+            // Add debug button for developers
+            if (window.location.href.includes('localhost') || window.location.href.includes('127.0.0.1')) {
+                const debugBtn = document.createElement('button');
+                debugBtn.innerHTML = '🐛 Debug';
+                debugBtn.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    left: 20px;
+                    z-index: 9999;
+                    background: #ff6b6b;
+                    color: white;
+                    border: none;
+                    border-radius: 50%;
+                    width: 50px;
+                    height: 50px;
+                    font-size: 20px;
+                    cursor: pointer;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+                `;
+                debugBtn.onclick = function() {
+                    window.open('debug.html', '_blank');
+                };
+                document.body.appendChild(debugBtn);
+            }
+        });
+    </script>
+</body>
+</html>

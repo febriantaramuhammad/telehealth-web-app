@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard - TeleCare AI</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>Tele<span class="logo-ai">Care</span></span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-group">
+                    <div class="menu-group-title">UTAMA</div>
+                    <a href="#" class="menu-item active" data-module="overview">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="scheduling">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Penjadwalan</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="patient-portal">
+                        <i class="fas fa-user-injured"></i>
+                        <span>Portal Pasien</span>
+                    </a>
+                </div>
+
+                <div class="menu-group">
+                    <div class="menu-group-title">KONSULTASI</div>
+                    <a href="#" class="menu-item" data-module="telehealth">
+                        <i class="fas fa-video"></i>
+                        <span>Telehealth</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="online-forms">
+                        <i class="fas fa-file-signature"></i>
+                        <span>Formulir Online</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="clinical-notes">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Catatan Klinis</span>
+                    </a>
+                </div>
+
+                <div class="menu-group">
+                    <div class="menu-group-title">DOKUMENTASI</div>
+                    <a href="#" class="menu-item" data-module="health-records">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Catatan Kesehatan</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="templates">
+                        <i class="fas fa-file-contract"></i>
+                        <span>Template</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="compliance">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>Kepatuhan</span>
+                    </a>
+                </div>
+
+                <div class="menu-group">
+                    <div class="menu-group-title">KEUANGAN</div>
+                    <a href="#" class="menu-item" data-module="billing">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>Penagihan</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="payments">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Pembayaran</span>
+                    </a>
+                </div>
+
+                <div class="menu-group">
+                    <div class="menu-group-title">ALAT BANTU</div>
+                    <a href="#" class="menu-item" data-module="reminders">
+                        <i class="fas fa-bell"></i>
+                        <span>Pengingat</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="practice-management">
+                        <i class="fas fa-clinic-medical"></i>
+                        <span>Manajemen Praktek</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="reports">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Laporan Saya</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="user-avatar">
+                        C
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name" id="user-name">Klien</div>
+                        <div class="user-role" id="user-role">Tenaga Medis</div>
+                    </div>
+                    <button class="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="breadcrumb">
+                        <a href="#" data-module="overview">Dashboard</a>
+                        <span class="separator">/</span>
+                        <span>Overview</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Cari pasien atau janji...">
+                    </div>
+                    
+                    <button class="notification-btn" id="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    
+                    <div class="quick-action">
+                        <button class="btn btn-primary btn-sm" id="quick-consult-btn">
+                            <i class="fas fa-video"></i> Konsultasi Cepat
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Module Content Area -->
+            <div class="content">
+                <div id="module-content">
+                    <!-- Dynamic module content will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Quick Consultation Modal -->
+            <div class="modal" id="quick-consult-modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Mulai Konsultasi Cepat</h3>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="quick-consult-form">
+                            <div class="form-group">
+                                <label for="consult-patient">Pilih Pasien</label>
+                                <select id="consult-patient" name="patient" required>
+                                    <option value="">Pilih pasien...</option>
+                                    <!-- Patients will be loaded dynamically -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="consult-reason">Alasan Konsultasi</label>
+                                <textarea id="consult-reason" name="reason" rows="3" placeholder="Deskripsi singkat..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-video"></i> Mulai Konsultasi
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="../script.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="../modules/scheduling.js"></script>
+    <!-- <script src="../modules/patient-portal.js"></script>
+    <script src="../modules/telehealth.js"></script>
+    <script src="../modules/clinical-notes.js"></script>
+    <script src="../modules/health-records.js"></script>
+    <script src="../modules/online-forms.js"></script> -->
+    <!-- <script src="../modules/billing.js"></script>
+    <script src="../modules/payments.js"></script>
+    <script src="../modules/reminders.js"></script>
+    <script src="../modules/templates.js"></script>
+    <script src="../modules/practice-management.js"></script>
+    <script src="../modules/compliance.js"></script> -->
+</body>
+</html>

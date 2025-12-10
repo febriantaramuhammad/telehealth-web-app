@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TeleCare AI</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>Tele<span class="logo-ai">Care</span></span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-group">
+                    <div class="menu-group-title">UTAMA</div>
+                    <a href="#" class="menu-item active" data-module="overview">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Overview</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="scheduling">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Penjadwalan</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="patients">
+                        <i class="fas fa-user-injured"></i>
+                        <span>Pasien</span>
+                    </a>
+                </div>
+
+                <div class="menu-group">
+                    <div class="menu-group-title">KONSULTASI</div>
+                    <a href="#" class="menu-item" data-module="telehealth">
+                        <i class="fas fa-video"></i>
+                        <span>Telehealth</span>
+                        <span class="menu-badge live">Live</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="clinical-notes">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Catatan Klinis</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="health-records">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Rekam Medis</span>
+                    </a>
+                </div>
+
+                <div class="menu-group">
+                    <div class="menu-group-title">KEUANGAN</div>
+                    <a href="#" class="menu-item" data-module="billing">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>Penagihan</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="payments">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Pembayaran</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="insurance">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Asuransi</span>
+                    </a>
+                </div>
+
+                <div class="menu-group">
+                    <div class="menu-group-title">MANAJEMEN</div>
+                    <a href="#" class="menu-item" data-module="practice-management">
+                        <i class="fas fa-clinic-medical"></i>
+                        <span>Manajemen Praktek</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="compliance">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>Kepatuhan</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="templates">
+                        <i class="fas fa-file-contract"></i>
+                        <span>Template</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="reminders">
+                        <i class="fas fa-bell"></i>
+                        <span>Pengingat</span>
+                        <span class="menu-badge">3</span>
+                    </a>
+                </div>
+
+                <div class="menu-group">
+                    <div class="menu-group-title">SISTEM</div>
+                    <a href="#" class="menu-item" data-module="users">
+                        <i class="fas fa-users-cog"></i>
+                        <span>Pengguna</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                    <a href="#" class="menu-item" data-module="reports">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Laporan</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="user-avatar">
+                        A
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name" id="user-name">Admin</div>
+                        <div class="user-role" id="user-role">Administrator</div>
+                    </div>
+                    <button class="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="breadcrumb">
+                        <a href="#" data-module="overview">Dashboard</a>
+                        <span class="separator">/</span>
+                        <span>Overview</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Cari pasien, janji, atau dokumen...">
+                    </div>
+                    
+                    <button class="notification-btn" id="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge"></span>
+                    </button>
+                    
+                    <div class="date-display" id="current-date">
+                        <!-- Date will be populated by JavaScript -->
+                    </div>
+                </div>
+            </header>
+
+            <!-- Module Content Area -->
+            <div class="content">
+                <div id="module-content">
+                    <!-- Dynamic module content will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Notifications Panel (Hidden by default) -->
+            <div class="notifications-panel" id="notifications-panel">
+                <div class="notifications-header">
+                    <h3>Notifikasi</h3>
+                    <button class="mark-all-read">Tandai semua terbaca</button>
+                </div>
+                <div class="notifications-list" id="notifications-list">
+                    <!-- Notifications will be loaded dynamically -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="../script.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="../modules/scheduling.js"></script>
+    <script src="../modules/patients.js"></script>
+    <script src="../modules/telehealth.js"></script>
+    <script src="../modules/billing.js"></script>
+    <script src="../modules/payments.js"></script>
+    <script src="../modules/clinical-notes.js"></script>
+    <script src="../modules/health-records.js"></script>
+    <script src="../modules/practice-management.js"></script>
+    <script src="../modules/compliance.js"></script>
+    <script src="../modules/reminders.js"></script>
+    <script src="../modules/templates.js"></script>
+    <!-- <script src="../modules/settings.js"></script> -->
+</body>
+</html>
